@@ -4,6 +4,7 @@
 import { TYPES, t, displayName, isHidden, isConcealed, hiddenFolderIn, segmentHas, folderChain, typeOfFolder } from "./data.js";
 import { getSegments, setHidden } from "./store.js";
 import { openManager } from "./manager.js";
+import { exportFolder, importFolder, maxFolderDepth } from "./transfer.js";
 
 // Filtro escolhido em cada barra lateral. Fica em memória para sobreviver aos redesenhos.
 export const activeFilter = { actors: "", items: "" };
@@ -64,7 +65,10 @@ export function renderDirectoryControls(type, root) {
   if (game.user.isGM) {
     const manage = iconButton("sp-manage", t("Sidebar.Manage"), "fa-layer-group");
     manage.addEventListener("click", () => openManager(type));
-    controls.append(manage);
+    // Importa uma pasta para a raiz. Para importar dentro de outra pasta, use o botão direito nela.
+    const importButton = iconButton("sp-import", t("Transfer.ImportRoot"), "fa-file-import");
+    importButton.addEventListener("click", () => importFolder(type));
+    controls.append(manage, importButton);
   }
 
   header.append(controls);
@@ -119,7 +123,8 @@ export function applyFilter(type, root) {
 /** Menu do botão direito das pastas. O hook é o mesmo para todas as barras laterais. */
 export function addFolderContextOptions(app, options) {
   if (!game.user.isGM) return;
-  if (!Object.values(TYPES).some(({ documentName }) => documentName === app?.documentName)) return;
+  const type = Object.keys(TYPES).find(key => TYPES[key].documentName === app?.documentName);
+  if (!type) return;
   const folderOf = target => game.folders.get(target?.closest("[data-folder-id]")?.dataset.folderId) ?? null;
 
   options.push(
@@ -137,6 +142,22 @@ export function addFolderContextOptions(app, options) {
       icon: "fa-solid fa-eye",
       visible: target => isHidden(folderOf(target)),
       onClick: (event, target) => setHidden(folderOf(target), false)
+    },
+    {
+      label: t("Transfer.Export"),
+      icon: "fa-solid fa-file-export",
+      visible: target => Boolean(folderOf(target)),
+      onClick: (event, target) => exportFolder(type, folderOf(target))
+    },
+    {
+      label: t("Transfer.ImportHere"),
+      icon: "fa-solid fa-file-import",
+      // Uma pasta no último nível que o Foundry aceita não pode receber outra dentro.
+      visible: target => {
+        const folder = folderOf(target);
+        return Boolean(folder) && folderChain(folder).length < maxFolderDepth();
+      },
+      onClick: (event, target) => importFolder(type, folderOf(target))
     }
   );
 }

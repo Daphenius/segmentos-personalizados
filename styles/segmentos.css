@@ -106,7 +106,8 @@ body:is([data-sp-theme="pergaminho"], [data-sp-theme="obsidiana"]) .sp-manager .
 .sp-controls.sp-active .sp-clear { display: grid; place-items: center; }
 .sp-controls .sp-clear:hover { background: var(--sp-tint-strong); color: inherit; }
 
-.sp-controls .sp-manage {
+.sp-controls .sp-manage,
+.sp-controls .sp-import {
   flex: 0 0 30px;
   width: 30px;
   height: 30px;
@@ -118,8 +119,10 @@ body:is([data-sp-theme="pergaminho"], [data-sp-theme="obsidiana"]) .sp-manager .
   border-radius: var(--sp-radius);
   background: var(--sp-tint);
 }
-.sp-controls .sp-manage:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
-.sp-controls .sp-manage i { margin: 0; }
+.sp-controls .sp-manage:hover,
+.sp-controls .sp-import:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
+.sp-controls .sp-manage i,
+.sp-controls .sp-import i { margin: 0; }
 
 li.directory-item.sp-hidden,
 li.folder.sp-hidden { display: none !important; }

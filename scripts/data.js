@@ -33,6 +33,13 @@ export function tCount(key, count) {
   return t(`${key}.${form}`, { count });
 }
 
+/** Para colocar texto de usuário (nomes de pastas, documentos, segmentos) dentro de HTML. */
+export function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
 export function displayName(segment) {
   return segment.name || t("Manager.Unnamed");
 }

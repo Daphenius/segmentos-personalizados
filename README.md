@@ -9,7 +9,7 @@ Se encontrar bugs ou tiver sugestões, abra uma [issue](https://github.com/Daphe
 
 ---
 
-**Versão 1.8.0** · Foundry VTT 14 · Qualquer sistema · Português e English · Licença MIT · ✅ Testado no Foundry
+**Versão 1.9.0** · Foundry VTT 14 · Qualquer sistema · Português e English · Licença MIT · ✅ Testado no Foundry
 
 Módulo para Foundry VTT 14 (não funciona em versões anteriores). Não depende de nenhum sistema de jogo. Permite ao Mestre reunir pastas inteiras e documentos avulsos de Atores e Itens em segmentos (ex.: "Inimigos", "Chefes"), sem mover, copiar ou apagar nada.
 
@@ -27,6 +27,7 @@ Módulo para Foundry VTT 14 (não funciona em versões anteriores). Não depende
 - **Filtro na barra lateral:** Todos, Sem segmento, cada segmento e Ocultos (esse último só para o Mestre). Quando há um filtro ativo, o campo fica destacado e ganha um botão × para voltar a "Todos".
 - **Temas:** oito temas — Âmbar (padrão), Esmeralda, Arcano, Gelo, Carmesim, Ouro, Pergaminho (claro) e Obsidiana (escuro). Escolha pelas bolinhas no rodapé da janela de segmentos ou em Configurações > Segmentos Personalizados > Tema. Cada usuário escolhe o seu. Os temas coloridos acompanham o modo claro/escuro do Foundry; Pergaminho e Obsidiana usam fundo próprio.
 - **Ocultar/restaurar** pelo botão direito (só o Mestre), em documentos e em **pastas inteiras**. Uma pasta oculta some da barra lateral com tudo o que está dentro, inclusive subpastas e o que entrar nela depois. Para ver ou restaurar, use o filtro **Ocultos** na barra lateral ou o atalho **Ocultos** no gerenciador, que lista as pastas e os documentos ocultos separadamente.
+- **Exportar e importar pastas em JSON** (só o Mestre): botão direito numa pasta → *Exportar pasta em JSON* baixa um arquivo com a pasta, as subpastas e todos os documentos de dentro. Para trazer de volta, neste mundo ou em outro, use *Importar pasta JSON aqui dentro* no botão direito de uma pasta, ou o botão de importar ao lado de *Gerenciar segmentos* para criar na raiz. Detalhes em [Exportar e importar pastas](#exportar-e-importar-pastas).
 - **Idiomas:** português (Brasil) e inglês. O módulo segue o idioma escolhido no Foundry (Configurações > Idioma). Em qualquer outro idioma, aparece em inglês.
 
 ## Como os dados são guardados
@@ -41,6 +42,16 @@ Módulo para Foundry VTT 14 (não funciona em versões anteriores). Não depende
 - Ocultar guarda a flag `flags.segmentos-personalizados.hidden` no próprio documento ou pasta. Restaurar apaga a flag.
 - O tema é uma configuração de cliente (`segmentos-personalizados.theme`): cada pessoa escolhe o seu.
 
+## Exportar e importar pastas
+- **O que vai no arquivo:** a pasta escolhida, as subpastas (nome, cor, ordem, descrição e flags) e os documentos de dentro. Os dados de cada documento saem pelo mesmo caminho do *Exportar Dados* do Foundry (`toCompendium`): ficha, itens da ficha, efeitos e flags vão; as permissões dos jogadores não vão, porque só fazem sentido no mundo de origem.
+- **O que não vai:** imagens e sons. O arquivo guarda só o caminho deles; em outro servidor, os arquivos precisam existir no mesmo caminho. Segmentos também não vão: o arquivo é da pasta, e não do segmento.
+- **Importar não substitui nada.** A pasta do arquivo é sempre criada como pasta nova. Importar duas vezes cria duas pastas.
+- **IDs:** se o ID de uma pasta ou documento ainda não existe no mundo, ele é mantido, e links como `@UUID[Actor.…]` entre os documentos importados continuam valendo. Se já existe, o módulo cria um ID novo e troca as referências a ele dentro do que está sendo importado, para a cópia apontar para as cópias e não para os originais.
+- **Conferência antes de criar:** o arquivo precisa ser um JSON gerado por este módulo, do mesmo tipo da barra lateral (pasta de Atores na aba de Atores, de Itens na de Itens), e caber no limite de níveis de pastas do Foundry a partir do destino. Se algo não bater, nada é criado e o aviso diz o motivo.
+- **Outro sistema de jogo:** o arquivo guarda de qual sistema veio. Se for diferente do sistema do mundo, o módulo pergunta antes de continuar, porque os documentos podem falhar ou chegar incompletos.
+- **Documento inválido:** se o Foundry recusar um documento, os outros são importados, o aviso diz quantos ficaram de fora e o motivo aparece no console (F12).
+- **Marca de oculto:** pastas e documentos ocultos continuam ocultos depois de importados (a flag vai junto). Procure por eles no filtro *Ocultos*.
+
 ## Quando algo muda no Foundry
 - **Pasta renomeada ou movida:** continua no segmento, porque o ID dela não muda.
 - **Documento movido para outra pasta:** passa a seguir a nova pasta. Se a nova pasta não estiver no segmento e ele não tiver sido adicionado como avulso, sai do segmento.
@@ -48,7 +59,7 @@ Módulo para Foundry VTT 14 (não funciona em versões anteriores). Não depende
 - **Pasta excluída com a opção de mover o conteúdo para a pasta de cima:** a pasta sai do segmento, e os documentos que eram dela saem junto (a menos que estejam lá como avulsos).
 
 ## Permissões
-Criar, renomear, excluir, adicionar e remover são ações só do Mestre. Isso é verificado na hora de salvar, e não apenas escondendo os botões.
+Criar, renomear, excluir, adicionar, remover, exportar e importar são ações só do Mestre. Isso é verificado na hora de salvar, e não apenas escondendo os botões.
 Segmentos e a ocultação organizam a barra lateral, mas **não são segurança**: não mudam permissões, e um jogador com acesso a um documento continua podendo abri-lo.
 
 ## Como a barra lateral é filtrada
@@ -61,6 +72,7 @@ O Foundry não tem uma API para filtrar a barra lateral. O módulo trabalha sobr
 - **Se o Foundry mudar o HTML da barra lateral** (nomes de classes ou atributos), o filtro deixa de esconder linhas, mas não quebra nada nem apaga dados. Nesse caso, ajuste os seletores em `applyFilter`, no `scripts/sidebar.js`.
 
 ## Limitações
+- A exportação em JSON não leva imagens nem sons, só o caminho deles, e não leva as permissões dos jogadores.
 - Cobre Atores e Itens do mundo. Não cobre compêndios, Diários, Cenas e outros tipos, nem itens dentro das fichas.
 - Com um segmento ativo, pastas fechadas não abrem sozinhas. Abra a pasta para ver o que está dentro.
 - O gerenciador mostra o caminho da pasta de origem, mas não a abre na barra lateral.
@@ -102,13 +114,14 @@ Bugs e sugestões pelas [issues do GitHub](https://github.com/Daphenius/segmento
 - `scripts/store.js`: configurações e gravação (fila de alterações, limpeza de referências, ocultar/restaurar).
 - `scripts/sidebar.js`: filtro e menu do botão direito na barra lateral.
 - `scripts/manager.js`: janela de segmentos.
+- `scripts/transfer.js`: exportar e importar pastas em JSON.
 - `lang/pt-BR.json` e `lang/en.json`: todos os textos da interface. Para traduzir para outro idioma, copie o `en.json`, traduza os valores (mantendo os campos entre chaves, como `{name}`) e adicione o arquivo em `languages` no `module.json`.
 - `tests/`: testes automáticos da lógica. Não são carregados pelo Foundry.
 
 ## Testes
 Testado no Foundry VTT 14 com o sistema D&D 5e.
 
-Testes automáticos (`npm test`, Node 22): cobrem a limpeza dos dados, a compatibilidade com dados antigos, pastas e herança de subpastas, seleção de segmento, a fila de gravação (inclusive trocar de segmento na janela enquanto uma alteração espera para ser gravada) e as traduções (os dois arquivos precisam ter as mesmas chaves e os mesmos campos). Rodam com uma imitação mínima do Foundry, então mostram que a lógica está certa, não que o módulo funciona dentro do Foundry.
+Testes automáticos (`npm test`, Node 22): cobrem a limpeza dos dados, a compatibilidade com dados antigos, pastas e herança de subpastas, seleção de segmento, a fila de gravação (inclusive trocar de segmento na janela enquanto uma alteração espera para ser gravada), exportar e importar pastas (árvore de pastas, IDs, arquivos inválidos, lotes) e as traduções (os dois arquivos precisam ter as mesmas chaves e os mesmos campos). Rodam com uma imitação mínima do Foundry, então mostram que a lógica está certa, não que o módulo funciona dentro do Foundry.
 
 ## Licença e créditos
 
@@ -122,7 +135,7 @@ Idealizado e desenvolvido por Daphenius, com auxílio de Claude e ChatGPT na ela
 
 ## English summary
 
-**Segmentos Personalizados** (Custom Segments) lets the GM group folders and single documents from the Actors and Items sidebars into segments such as "Enemies" or "Bosses", without moving, copying or deleting anything. Selecting a folder includes everything inside it, subfolders too. The sidebar gets a filter (all, no segment, each segment, hidden), and the GM can hide documents from the sidebar with a right-click. Segments and hiding only organize the sidebar; they don't change permissions. Works with any game system; the interface is available in Portuguese and English, with eight color themes.
+**Segmentos Personalizados** (Custom Segments) lets the GM group folders and single documents from the Actors and Items sidebars into segments such as "Enemies" or "Bosses", without moving, copying or deleting anything. Selecting a folder includes everything inside it, subfolders too. The sidebar gets a filter (all, no segment, each segment, hidden), and the GM can hide documents from the sidebar with a right-click. The GM can also export a whole folder (subfolders and documents included) to a JSON file and import it back, in the same world or another one, from the folder's right-click menu. Segments and hiding only organize the sidebar; they don't change permissions. Works with any game system; the interface is available in Portuguese and English, with eight color themes.
 
 Requires Foundry VTT 14. Install from Foundry with the manifest URL `https://github.com/Daphenius/segmentos-personalizados/releases/latest/download/module.json` (or extract the release ZIP into `Data/modules/segmentos-personalizados`) and enable it. Issues and suggestions: [GitHub Issues](https://github.com/Daphenius/segmentos-personalizados/issues). Licensed under MIT.
 
