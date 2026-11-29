@@ -1,5 +1,5 @@
 import {
-  MODULE_ID, TYPES, THEMES, NAME_MAX_LENGTH, t, tCount, displayName,
+  MODULE_ID, TYPES, THEMES, NAME_MAX_LENGTH, t, tCount, displayName, esc,
   typeOfFolder, pickSegmentId, isHidden, isConcealed, hiddenFolderIn, folderTree, folderChain, folderPath, inheritedFrom,
   coveringFolderId, countSegment, resolveSegment
 } from "./data.js";
@@ -538,10 +538,4 @@ async function promptName(title, initial = "") {
     rejectClose: false
   });
   return typeof value === "string" ? value.trim().slice(0, NAME_MAX_LENGTH) : "";
-}
-
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
 }

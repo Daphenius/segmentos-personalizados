@@ -119,6 +119,38 @@
       "HiddenFolders": "Pastas ocultas",
       "HiddenDocuments": "Documentos ocultos",
       "InsideHidden": "dentro de {name}, que também está oculta"
+    },
+    "Transfer": {
+      "Export": "Exportar pasta em JSON",
+      "ImportHere": "Importar pasta JSON aqui dentro",
+      "ImportRoot": "Importar pasta de um arquivo JSON",
+      "UnnamedFolder": "Pasta importada",
+      "Dialog": {
+        "Title": "Importar pasta",
+        "IntoFolder": "A pasta do arquivo será criada dentro de <strong>{name}</strong>, com as subpastas e os documentos.",
+        "IntoRoot": "A pasta do arquivo será criada na raiz de <strong>{type}</strong>, com as subpastas e os documentos.",
+        "Hint": "Use um arquivo gerado por \"Exportar pasta em JSON\". Nada que já existe no mundo é alterado ou substituído.",
+        "File": "Arquivo JSON",
+        "Import": "Importar",
+        "SystemMismatch": "Este arquivo foi exportado do sistema <strong>{file}</strong>, e este mundo usa <strong>{world}</strong>. Documentos de outro sistema podem falhar ou chegar incompletos. Importar mesmo assim?"
+      },
+      "Notify": {
+        "Exported": "Pasta {name} exportada: {folders} e {documents}.",
+        "Importing": "Importando a pasta {name}…",
+        "Imported": "Pasta {name} importada: {folders} e {documents}.",
+        "ImportedPartial": "Pasta {name} importada com falhas: {folders} e {documents}. Ficaram de fora: {failed}. Veja o console (F12)."
+      },
+      "Error": {
+        "Export": "Não foi possível exportar a pasta {name}. Veja o console (F12).",
+        "Import": "Não foi possível importar o arquivo. Veja o console (F12).",
+        "InvalidJSON": "O arquivo não é um JSON válido.",
+        "NotFolderFile": "Este arquivo não é uma pasta exportada pelo Segmentos Personalizados.",
+        "NewerFile": "Este arquivo foi exportado por uma versão mais nova do módulo. Atualize o Segmentos Personalizados para importá-lo.",
+        "WrongType": "Este arquivo é uma pasta de {type}. Importe pela aba de {type}.",
+        "TooDeep": "A pasta do arquivo tem {levels} nível(is) de pastas e aqui só cabe(m) {free}. O Foundry aceita até {max} níveis.",
+        "TargetMissing": "A pasta de destino não existe mais.",
+        "Folders": "Não foi possível criar as pastas de {name}. Nenhum documento foi importado. Veja o console (F12)."
+      }
     }
   }
 }

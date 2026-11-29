@@ -119,6 +119,38 @@
       "HiddenFolders": "Hidden folders",
       "HiddenDocuments": "Hidden documents",
       "InsideHidden": "inside {name}, which is also hidden"
+    },
+    "Transfer": {
+      "Export": "Export folder to JSON",
+      "ImportHere": "Import JSON folder into this one",
+      "ImportRoot": "Import a folder from a JSON file",
+      "UnnamedFolder": "Imported folder",
+      "Dialog": {
+        "Title": "Import folder",
+        "IntoFolder": "The folder in the file will be created inside <strong>{name}</strong>, with its subfolders and documents.",
+        "IntoRoot": "The folder in the file will be created at the root of <strong>{type}</strong>, with its subfolders and documents.",
+        "Hint": "Use a file made with \"Export folder to JSON\". Nothing already in the world is changed or replaced.",
+        "File": "JSON file",
+        "Import": "Import",
+        "SystemMismatch": "This file was exported from the <strong>{file}</strong> system, and this world uses <strong>{world}</strong>. Documents from another system may fail or arrive incomplete. Import anyway?"
+      },
+      "Notify": {
+        "Exported": "Folder {name} exported: {folders} and {documents}.",
+        "Importing": "Importing folder {name}…",
+        "Imported": "Folder {name} imported: {folders} and {documents}.",
+        "ImportedPartial": "Folder {name} imported with failures: {folders} and {documents}. Left out: {failed}. See the console (F12)."
+      },
+      "Error": {
+        "Export": "Could not export folder {name}. See the console (F12).",
+        "Import": "Could not import the file. See the console (F12).",
+        "InvalidJSON": "The file is not valid JSON.",
+        "NotFolderFile": "This file is not a folder exported by Segmentos Personalizados.",
+        "NewerFile": "This file was exported by a newer version of the module. Update Segmentos Personalizados to import it.",
+        "WrongType": "This file is a folder of {type}. Import it from the {type} tab.",
+        "TooDeep": "The folder in the file has {levels} level(s) of folders and only {free} fit(s) here. Foundry allows up to {max} levels.",
+        "TargetMissing": "The destination folder no longer exists.",
+        "Folders": "Could not create the folders of {name}. No documents were imported. See the console (F12)."
+      }
     }
   }
 }

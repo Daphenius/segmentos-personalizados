@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.9.0
+
+### Adicionado
+- **Exportar pasta em JSON:** botão direito numa pasta de Atores ou Itens → *Exportar pasta em JSON*. O arquivo leva a pasta, as subpastas (com nome, cor e ordem) e todos os documentos de dentro. Os dados dos documentos saem como no *Exportar Dados* do Foundry, sem as permissões do mundo de origem.
+- **Importar pasta:** botão direito numa pasta → *Importar pasta JSON aqui dentro*, ou o botão novo ao lado de *Gerenciar segmentos* para importar na raiz. A pasta do arquivo é criada com as subpastas e os documentos nos lugares certos. Nada que já existe no mundo é alterado ou substituído.
+- Num mundo novo, pastas e documentos mantêm os IDs do arquivo, então os links entre eles continuam valendo. Se o ID já existe (importar de volta no mesmo mundo), é criada uma cópia com ID novo, e os links entre os documentos importados passam a apontar para as cópias.
+- O arquivo é conferido antes de criar qualquer coisa: JSON inválido, arquivo que não é uma pasta exportada, pasta de Itens na aba de Atores (e o contrário) e pasta que passaria do limite de níveis do Foundry são recusados com o motivo. Arquivo de outro sistema de jogo pede confirmação.
+- Se um documento do arquivo for inválido, os outros são importados e o aviso diz quantos ficaram de fora. Pastas grandes são criadas em lotes de 50 documentos.
+
+### Documentação
+- README: a linha de resumo voltou a mostrar a versão atual (estava em 1.8.0).
+
+### Testes
+- Dezessete testes novos para exportar e importar: árvore de pastas, IDs mantidos ou trocados, links entre documentos, limite de níveis, arquivos errados, documento inválido, lotes, outro sistema, permissões e o menu do botão direito. Total: 55.
+
 ## 1.8.1
 
 - Atualizado para o Foundry VTT 14.370 (versão estável mais recente).
